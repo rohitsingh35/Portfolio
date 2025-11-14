@@ -1,21 +1,31 @@
-import Navigation from '@/components/Navigation'
-import Image from 'next/image'
+'use client'
 
-export const metadata = {
-  title: 'About | Rohit Singh Rawat',
-  description: 'Dedicated MERN Stack Developer with 3+ years of hands-on experience in building scalable, high-performance web applications and services.',
-}
+import Navigation from '@/components/Navigation'
+import Container from '@/components/Container'
+import Image from 'next/image'
+import { motion } from 'framer-motion'
+
+
 
 export default function About() {
   return (
     <main className="min-h-screen">
       <Navigation />
 
-      <section className="pt-24 pb-16 px-4">
-        <div className="max-w-4xl mx-auto">
+      <motion.section
+        className="pt-24 pb-20"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.6 }}
+      >
+        <Container>
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div>
-              <h1 className="text-4xl md:text-5xl font-bold mb-6">
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
+              <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
                 About Me
               </h1>
               <p className="text-lg text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
@@ -23,7 +33,7 @@ export default function About() {
               </p>
 
               <div className="mb-8">
-                <h2 className="text-2xl font-semibold mb-4">Skills</h2>
+                <h2 className="text-2xl font-bold tracking-tight mb-4">Skills</h2>
                 <div className="flex flex-wrap gap-2">
                   {[
                     'JavaScript',
@@ -48,26 +58,31 @@ export default function About() {
               <a
                 href="/resume.pdf"
                 download
-                className="inline-block bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold transition-colors duration-200"
+                className="inline-block bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-200 hover:shadow-lg"
               >
                 Download Resume
               </a>
-            </div>
+            </motion.div>
 
-            <div className="text-center">
+            <motion.div
+              className="text-center"
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+            >
               <div className="relative w-64 h-64 mx-auto mb-4">
                 <Image
                   src="/avatar.jpg"
                   alt={process.env.NEXT_PUBLIC_NAME || 'Rohit Singh Rawat'}
                   fill
-                  className="rounded-full object-cover"
+                  className="rounded-full object-cover shadow-2xl"
                   priority
                 />
               </div>
-            </div>
+            </motion.div>
           </div>
-        </div>
-      </section>
+        </Container>
+      </motion.section>
     </main>
   )
 }

@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { motion } from 'framer-motion'
 import { Project } from '@/data/projects'
 
 interface ProjectCardProps {
@@ -8,7 +9,11 @@ interface ProjectCardProps {
 
 export default function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+    <motion.div
+      className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300"
+      whileHover={{ scale: 1.02 }}
+      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+    >
       <div className="relative h-48">
         <Image
           src={project.screenshot}
@@ -19,7 +24,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       </div>
 
       <div className="p-6">
-        <h3 className="text-xl font-semibold mb-2 text-gray-900 dark:text-white">
+        <h3 className="text-xl font-bold tracking-tight mb-2 text-gray-900 dark:text-white">
           {project.title}
         </h3>
 
@@ -31,7 +36,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           {project.techStack.slice(0, 4).map((tech) => (
             <span
               key={tech}
-              className="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 px-2 py-1 rounded text-xs font-medium"
+              className="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 px-3 py-1 rounded-full text-xs font-medium"
             >
               {tech}
             </span>
@@ -49,7 +54,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 bg-blue-600 hover:bg-blue-700 text-white text-center py-2 px-4 rounded-lg font-medium transition-colors duration-200"
+              className="flex-1 bg-blue-600 hover:bg-blue-700 text-white text-center py-2 px-4 rounded-lg font-semibold transition-all duration-200 hover:shadow-lg"
             >
               Live Demo
             </a>
@@ -59,7 +64,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
               href={project.codeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 border border-gray-300 dark:border-gray-600 hover:border-blue-600 dark:hover:border-blue-400 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 text-center py-2 px-4 rounded-lg font-medium transition-colors duration-200"
+              className="flex-1 border border-gray-300 dark:border-gray-600 hover:border-blue-600 dark:hover:border-blue-400 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 text-center py-2 px-4 rounded-lg font-semibold transition-all duration-200 hover:shadow-lg"
             >
               Code
             </a>
@@ -67,13 +72,13 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           {project.caseStudyUrl && (
             <Link
               href={project.caseStudyUrl}
-              className="flex-1 border border-gray-300 dark:border-gray-600 hover:border-blue-600 dark:hover:border-blue-400 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 text-center py-2 px-4 rounded-lg font-medium transition-colors duration-200"
+              className="flex-1 border border-gray-300 dark:border-gray-600 hover:border-blue-600 dark:hover:border-blue-400 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 text-center py-2 px-4 rounded-lg font-semibold transition-all duration-200 hover:shadow-lg"
             >
               Case Study
             </Link>
           )}
         </div>
       </div>
-    </div>
+    </motion.div>
   )
 }

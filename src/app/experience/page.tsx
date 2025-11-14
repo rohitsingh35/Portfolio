@@ -1,4 +1,8 @@
+'use client'
+
 import Navigation from '@/components/Navigation'
+import Container from '@/components/Container'
+import { motion } from 'framer-motion'
 
 const experiences = [
   {
@@ -37,25 +41,37 @@ const experiences = [
   }
 ]
 
-export const metadata = {
-  title: 'Experience | Rohit Singh Rawat',
-  description: 'My professional experience and career journey in software development.',
-}
+
 
 export default function Experience() {
   return (
     <main className="min-h-screen">
       <Navigation />
 
-      <section className="pt-24 pb-16 px-4">
-        <div className="max-w-4xl mx-auto">
+      <motion.section
+        className="pt-24 pb-20"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.6 }}
+      >
+        <Container>
           <div className="text-center mb-12">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">
+            <motion.h1
+              className="text-4xl md:text-5xl font-bold tracking-tight mb-4"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
               Professional Experience
-            </h1>
-            <p className="text-lg text-gray-600 dark:text-gray-300">
+            </motion.h1>
+            <motion.p
+              className="text-lg text-gray-600 dark:text-gray-300"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+            >
               My journey in software development and the impact I've made along the way.
-            </p>
+            </motion.p>
           </div>
 
           <div className="relative">
@@ -64,18 +80,24 @@ export default function Experience() {
 
             <div className="space-y-12">
               {experiences.map((exp, index) => (
-                <div key={index} className="relative flex items-start">
+                <motion.div
+                  key={index}
+                  className="relative flex items-start"
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.6, delay: 0.6 + index * 0.2 }}
+                >
                   {/* Timeline dot */}
                   <div className="absolute left-6 w-4 h-4 bg-blue-600 dark:bg-blue-400 rounded-full border-4 border-white dark:border-gray-900"></div>
 
                   {/* Content */}
-                  <div className="ml-16 bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 w-full">
+                  <div className="ml-16 bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 w-full hover:shadow-xl transition-shadow duration-300">
                     <div className="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
                       <div>
-                        <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
+                        <h3 className="text-xl font-bold tracking-tight text-gray-900 dark:text-white">
                           {exp.position}
                         </h3>
-                        <p className="text-blue-600 dark:text-blue-400 font-medium">
+                        <p className="text-blue-600 dark:text-blue-400 font-semibold">
                           {exp.company}
                         </p>
                         <p className="text-gray-600 dark:text-gray-400 text-sm">
@@ -98,12 +120,12 @@ export default function Experience() {
                       ))}
                     </ul>
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>
-        </div>
-      </section>
+        </Container>
+      </motion.section>
     </main>
   )
 }
